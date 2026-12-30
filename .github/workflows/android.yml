@@ -22,6 +22,8 @@ jobs:
           gradle-version: '8.9'
       - name: 安装 Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools, platforms;android-35, build-tools;35.0.0"
       - name: 编译 Debug APK
         run: gradle --no-daemon :app:assembleDebug
       - name: 上传 APK
